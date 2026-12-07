@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Shtresat e Atmosferës – Ekspedita 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04050d;--tx:#e8ecff;--mu:#9aa4cf;--c1:#6ec6ff;--c2:#2f7bff;--c3:#9b5cff;--c4:#ff6fb5;--c5:#5b3fd1;--d:'Syne','Trebuchet MS',sans-serif;--b:'Manrope','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--b);line-height:1.6;overflow-x:hidden;touch-action:pan-y}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#load{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;padding:20px;transition:opacity 1s}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:clamp(10px,3vw,34px);padding:16px 12px;background:linear-gradient(#04050dcc,transparent);flex-wrap:wrap}
+nav a{color:var(--mu);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .3s}
+nav a:hover,nav a:focus-visible{color:#fff;outline:none}
+section{position:relative;z-index:1}
+.pn{pointer-events:none}.pn .pa,.pn button,.pn a{pointer-events:auto}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 9vh}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(2.3rem,7.4vw,6.4rem);line-height:.98;letter-spacing:.02em;text-shadow:0 0 50px #4aa3ff88;animation:in 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;letter-spacing:.35em;filter:blur(14px)}to{opacity:1;letter-spacing:.02em;filter:none}}
+.sub{margin:18px 0 28px;color:#c3cdf5;font-size:clamp(1rem,2vw,1.3rem);max-width:640px;animation:in 2.4s .5s both}
+.btn{font:700 1rem var(--b);color:#fff;background:linear-gradient(120deg,var(--c2),var(--c3),var(--c4));background-size:200% 100%;border:0;border-radius:60px;padding:16px 38px;cursor:pointer;animation:pulse 2.6s infinite,sh 5s linear infinite;transition:transform .3s}
+.btn:hover{transform:scale(1.06)}.btn:focus-visible{outline:3px solid #fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #7a6bff99}70%{box-shadow:0 0 0 24px #7a6bff00}100%{box-shadow:0 0 0 0 #7a6bff00}}
+@keyframes sh{to{background-position:200% 0}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+h2{font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.1;margin-bottom:12px}
+.lead{color:var(--mu);max-width:640px}
+#model{min-height:100vh;padding:14vh 0 6vh;display:flex;flex-direction:column;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{font:600 .85rem var(--b);color:#fff;background:#0b1030cc;border:1px solid var(--k);border-radius:40px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(8px);transition:.3s;box-shadow:0 0 14px -4px var(--k)}
+.chip:hover,.chip:focus-visible,.chip.on{background:var(--k);color:#04050d;outline:none}
+#panel{position:fixed;z-index:30;right:22px;top:50%;width:min(390px,calc(100vw - 32px));max-height:80vh;overflow:auto;transform:translate(120%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1);background:#080c24ee;border:1px solid var(--k,#fff3);border-top:4px solid var(--k,#fff);border-radius:18px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 0 60px -10px var(--k,#000)}
+#panel.open{transform:translate(0,-50%)}
+#panel h3{font-family:var(--d);font-size:1.9rem;color:var(--k)}
+#panel dl{margin:14px 0}#panel dt{font-size:.78rem;color:var(--mu);margin-top:10px}#panel dd{font-weight:700}
+#panel ul{padding-left:18px;color:#cdd5f7;font-size:.93rem}#panel li{margin:5px 0}
+#panel .fact{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ffffff0d;font-size:.9rem}
+#x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+@media(max-width:700px){#panel{right:50%;top:auto;bottom:10px;transform:translate(50%,120%);max-height:62vh}#panel.open{transform:translate(50%,0)}}
+#journey{height:620vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,6vw,90px)}
+.km{font-family:var(--d);font-weight:800;font-size:clamp(3rem,10vw,7.5rem);line-height:1;color:var(--lc,#fff);text-shadow:0 0 40px var(--lc)}
+.km small{font-size:.28em;color:var(--mu)}
+#jn{font-family:var(--d);font-size:clamp(1.5rem,3.5vw,2.6rem);margin:8px 0}
+#jt{max-width:430px;color:#cdd5f7;text-shadow:0 2px 12px #000}
+.gauge{width:16px;height:64vh;border-radius:10px;position:relative;display:flex;flex-direction:column-reverse;overflow:visible;box-shadow:0 0 30px #0008}
+.gauge i{flex:1;display:block}
+.gauge b{position:absolute;left:-8px;width:32px;height:6px;border-radius:4px;background:#fff;box-shadow:0 0 14px #fff;bottom:0}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mu);font-size:.8rem;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.dim{background:linear-gradient(#04050d00,#04050dee 14%,#04050df2 86%,#04050d00);padding:14vh 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.card{background:#0a0f2bcc;border:1px solid #ffffff1a;border-top:3px solid var(--k);border-radius:18px;padding:24px;opacity:0;transform:translateY(40px) rotateX(18deg);transition:opacity .8s,transform .8s,box-shadow .4s}
+.card.v{opacity:1;transform:none}.card:hover{box-shadow:0 0 40px -8px var(--k);transform:translateY(-6px)}
+.card .ic{font-size:2.3rem;filter:drop-shadow(0 0 12px var(--k))}.card h3{font-family:var(--d);color:var(--k);margin:8px 0}.card p{font-size:.93rem;color:#cdd5f7}
+.tw{overflow-x:auto;margin-top:30px;border-radius:18px;border:1px solid #ffffff1a;background:#0a0f2bcc}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:16px 18px;text-align:left;font-size:.93rem;border-bottom:1px solid #ffffff12}
+th{font-family:var(--d);color:var(--mu);font-size:.85rem}
+tbody tr{transition:background .3s}tbody tr:hover{background:#ffffff0c}
+td:first-child{font-weight:700;white-space:nowrap}td:first-child::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);box-shadow:0 0 12px var(--k);margin-right:10px}
+#end{min-height:125vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:18vh 22px 0}
+#end h2{font-size:clamp(1.7rem,4.6vw,3.6rem);text-shadow:0 0 40px #000}
+#end p{max-width:680px;font-size:clamp(1rem,1.8vw,1.25rem);color:#dfe5ff;text-shadow:0 2px 14px #000}
+footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:var(--d);letter-spacing:.12em;color:#c9d3ff;background:#04050d}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><div><div style="font-family:var(--d);font-size:1.6rem">Duke përgatitur ekspeditën…</div><p id="lm" style="color:var(--mu);margin-top:8px">Për modelin 3D nevojitet lidhja me internetin (Three.js).</p></div></div>
+<canvas id="c"></canvas>
+<nav aria-label="Navigimi"><a href="#hero">Fillimi</a><a href="#model">Modeli 3D</a><a href="#journey">Udhëtimi</a><a href="#facts">A e dinit?</a><a href="#compare">Krahasimi</a></nav>
+
+<section id="hero" class="pn">
+<h1>5 SHTRESAT<br>E ATMOSFERËS</h1>
+<p class="sub">Udhëtim nëpër mburojën natyrore që mbron planetin tonë.</p>
+<button class="btn" id="go">FILLONI EKSPEDITËN</button>
+</section>
+
+<section id="model" class="pn">
+<div class="wrap"><h2>Toka dhe pesë shtresat e saj</h2>
+<p class="lead">Klikoni mbi një unazë të ndritshme rreth planetit ose zgjidhni një shtresë më poshtë. Tërhiqni me mi ose gisht për ta rrotulluar Tokën.</p></div>
+<div class="wrap pa"><div class="chips" id="chips"></div></div>
+</section>
+
+<aside id="panel" aria-live="polite"><button id="x" aria-label="Mbyll">×</button><div id="pc"></div></aside>
+
+<section id="journey">
+<div class="stick">
+<div><div class="km"><span id="kv">0</span> <small>km</small></div><h3 id="jn"></h3><p id="jt"></p></div>
+<div class="gauge" id="gg" aria-hidden="true"><b id="gm"></b></div>
+<div class="hint">Lëvizni poshtë për të ngjitur lart ↓</div>
+</div>
+</section>
+
+<section id="facts" class="dim">
+<div class="wrap"><h2>A e dinit?</h2><p class="lead">Pesë fakte mahnitëse, nga një për secilën shtresë.</p><div class="cards" id="cards"></div></div>
+</section>
+
+<section id="compare" class="dim">
+<div class="wrap"><h2>Krahasimi i pesë shtresave</h2><p class="lead">Lartësitë dhe temperaturat janë të përafërta dhe ndryshojnë sipas vendit dhe stinës.</p>
+<div class="tw"><table><thead><tr><th>Shtresa</th><th>Lartësia e përafërt</th><th>Temperatura</th><th>Karakteristika kryesore</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</section>
+
+<section id="end"><h2>ATMOSFERA – MBËSHTJELLËSI JETËSORE E TOKËS</h2>
+<p>Atmosfera është mburoja e padukshme që mundëson jetën në planetin tonë. Të njohim dhe të mbrojmë atmosferën do të thotë të mbrojmë të ardhmen tonë.</p></section>
+<footer>Punoi: Alesia Shira</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const L=[
+{n:'Troposfera',k:'#6ec6ff',r:2.16,alt:'0 – 12 km',t:'+15 °C në sipërfaqe → rreth −56 °C në majë',ic:'☁️',
+f:['Përmban rreth 75–80% të masës së ajrit dhe pothuajse gjithë avullin e ujit.','Këtu formohen retë, shiu, bora dhe vetëtimat.','Trashësia ndryshon: rreth 8 km te polet dhe 18 km te ekuatori.'],
+fa:'Çdo kilometër lart, temperatura bie mesatarisht rreth 6,5 °C – prandaj majat e maleve kanë borë edhe në verë.',
+d:'Këtu jetojmë ne dhe ndodh moti. Retë, shiu dhe vetëtimat lindin brenda kësaj shtrese.',ch:'Moti, retë dhe 75–80% e masës së ajrit'},
+{n:'Stratosfera',k:'#2f7bff',r:2.34,alt:'12 – 50 km',t:'rreth −56 °C në fund → rreth 0 °C në majë',ic:'🛡️',
+f:['Përmban shtresën e ozonit (afërsisht 15–35 km).','Ozoni thith pjesën më të madhe të rrezeve ultravjollcë të dëmshme të Diellit.','Ajri është i qetë; temperatura rritet me lartësinë.'],
+fa:'Në vitin 2012, Felix Baumgartner u hodh me parashutë nga rreth 39 km lartësi – brenda stratosferës.',
+d:'Shtresa e ozonit vepron si një kremë mbrojtëse për planetin: ndalon rrezet ultravjollcë.',ch:'Shtresa e ozonit dhe mbrojtja nga rrezet UV'},
+{n:'Mezosfera',k:'#9b5cff',r:2.55,alt:'50 – 85 km',t:'rreth 0 °C → rreth −90 °C',ic:'☄️',
+f:['Meteorët digjen këtu nga fërkimi me ajrin.','Këtu shfaqen retë e ndritshme të natës, më të lartat në atmosferë.','Është shumë e lartë për avionë dhe shumë e ulët për satelitë, ndaj studiohet vështirë.'],
+fa:'Në majën e mezosferës ndodhet vendi më i ftohtë natyror i Tokës, me rreth −90 °C.',
+d:'Yjet që bien janë në fakt meteorë të vegjël që digjen në këtë shtresë.',ch:'Meteorët digjen dhe ftohtësia ekstreme'},
+{n:'Termosfera',k:'#ff6fb5',r:2.8,alt:'85 – 600 km',t:'nga −90 °C deri në mbi 1000 °C (varet nga Dielli)',ic:'🛰️',
+f:['Këtu shfaqen aurorat polare, të ngjyrosura nga grimcat e Diellit.','Stacioni Ndërkombëtar Hapësinor orbiton në rreth 400 km.','Përmban jonosferën, e cila reflekton valët e radios.'],
+fa:'ISS udhëton me rreth 7,7 km/s dhe e kryen një rrotullim të Tokës në rreth 92 minuta.',
+d:'Temperatura është e lartë, por ajri është aq i rrallë sa një astronaut nuk do ta ndiente nxehtësinë.',ch:'Aurorat polare dhe Stacioni Hapësinor'},
+{n:'Ekzosfera',k:'#7d5cff',r:3.15,alt:'600 – 10 000 km',t:'shumë e ndryshueshme; ajri është thuajse inekzistent',ic:'🌌',
+f:['Përmban kryesisht hidrogjen dhe helium.','Satelitë të shumtë qarkullojnë në këtë zonë dhe më poshtë.','Kalon gradualisht në hapësirën ndërplanetare.'],
+fa:'Molekulat këtu mund të udhëtojnë qindra kilometra pa u përplasur me njëra-tjetrën.',
+d:'Nuk ka kufi të prerë: atmosfera shuhet pak nga pak në errësirën e hapësirës.',ch:'Satelitët dhe kalimi në hapësirë'}];
+const B=[0,12,50,85,600,10000];
+const $=s=>document.querySelector(s);
+// UI
+$('#chips').innerHTML=L.map((l,i)=>`<button class="chip" style="--k:${l.k}" data-i="${i}">${l.n}</button>`).join('');
+$('#cards').innerHTML=L.map(l=>`<article class="card" style="--k:${l.k}"><div class="ic">${l.ic}</div><h3>${l.n}</h3><p>${l.fa}</p></article>`).join('');
+$('#tb').innerHTML=L.map(l=>`<tr style="--k:${l.k}"><td>${l.n}</td><td>${l.alt}</td><td>${l.t}</td><td>${l.ch}</td></tr>`).join('');
+$('#gg').insertAdjacentHTML('afterbegin',L.map(l=>`<i style="background:${l.k}"></i>`).join(''));
+let sel=-1;
+function openP(i){sel=i;const l=L[i],p=$('#panel');p.style.setProperty('--k',l.k);
+$('#pc').innerHTML=`<h3>${l.n}</h3><p style="color:#cdd5f7;margin-top:6px">${l.d}</p><dl><dt>Lartësia mbi sipërfaqen e Tokës</dt><dd>${l.alt}</dd><dt>Temperatura</dt><dd>${l.t}</dd></dl><ul>${l.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="fact"><b>Fakt shkencor:</b> ${l.fa}</div>`;
+p.classList.add('open');document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i))}
+function closeP(){sel=-1;$('#panel').classList.remove('open');document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'))}
+$('#x').onclick=closeP;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openP(+c.dataset.i));
+$('#go').onclick=()=>$('#model').scrollIntoView({behavior:'smooth'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const cs=[...document.querySelectorAll('.card')];setTimeout(()=>e.target.classList.add('v'),cs.indexOf(e.target)*130)}}),{threshold:.2});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+if(typeof THREE==='undefined'){$('#lm').textContent='Three.js nuk u ngarkua. Lidhuni me internetin dhe rifreskoni faqen.'}
+else{
+const R=document.getElementById('c'),rd=new THREE.WebGLRenderer({canvas:R,antialias:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(5,2,5);sc.add(sun,new THREE.AmbientLight(0x2a3566,.55));
+const world=new THREE.Group();sc.add(world);
+// noise
+const hs=(i,j,k)=>{const n=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453;return n-Math.floor(n)};
+const sm=t=>t*t*(3-2*t);
+function vn(x,y,z){const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),u=sm(x-i),v=sm(y-j),w=sm(z-k),l=(a,b,t)=>a+(b-a)*t;
+return l(l(l(hs(i,j,k),hs(i+1,j,k),u),l(hs(i,j+1,k),hs(i+1,j+1,k),u),v),l(l(hs(i,j,k+1),hs(i+1,j,k+1),u),l(hs(i,j+1,k+1),hs(i+1,j+1,k+1),u),v),w)}
+const fbm=(x,y,z,o)=>{let a=.5,s=0,f=1;for(let q=0;q<o;q++){s+=a*vn(x*f,y*f,z*f);f*=2.1;a*=.5}return s};
+function mk(cb){const w=512,h=256,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);
+for(let py=0;py<h;py++){const la=(.5-py/h)*Math.PI;for(let px=0;px<w;px++){const lo=px/w*Math.PI*2,X=Math.cos(la)*Math.cos(lo),Y=Math.sin(la),Z=Math.cos(la)*Math.sin(lo),o=(py*w+px)*4;const c4=cb(X,Y,Z,la);d.data[o]=c4[0];d.data[o+1]=c4[1];d.data[o+2]=c4[2];d.data[o+3]=c4[3]}}
+x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+const earthTex=mk((X,Y,Z,la)=>{const n=fbm(X*2.2+5,Y*2.2,Z*2.2,5),a=Math.abs(la);
+if(a>1.2)return[240,246,255,255];
+if(n>.54){const e=Math.min(1,(n-.54)*5);return a>1.0?[225,235,245,255]:a<.5&&n>.6?[150+e*40,130+e*20,80,255]:[40+e*80,110+e*30,50+e*10,255]}
+const d=Math.min(1,(.54-n)*5);return[8,40+(1-d)*60,95+(1-d)*90,255]});
+const cloudTex=mk((X,Y,Z)=>{const n=fbm(X*3+20,Y*3,Z*3,5),v=Math.max(0,(n-.5)*3.2);return[255,255,255,Math.min(255,v*255)]});
+const earth=new THREE.Group();world.add(earth);
+earth.add(new THREE.Mesh(new THREE.SphereGeometry(2,96,64),new THREE.MeshPhongMaterial({map:earthTex,shininess:14,specular:0x335577})));
+const clouds=new THREE.Mesh(new THREE.SphereGeometry(2.025,64,48),new THREE.MeshLambertMaterial({map:cloudTex,transparent:true,opacity:.85,depthWrite:false}));world.add(clouds);
+// shells
+const sh=L.map(l=>{const m=new THREE.Mesh(new THREE.SphereGeometry(l.r,64,48),new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(l.k)},k:{value:1}},
+vertexShader:'varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
+fragmentShader:'uniform vec3 c;uniform float k;varying vec3 n,v;void main(){float f=.05+pow(1.-abs(dot(n,v)),3.);gl_FragColor=vec4(c,f*k);}',
+transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));world.add(m);return m});
+// stars
+const sp=new Float32Array(3000*3);for(let i=0;i<3000;i++){const r=70+Math.random()*60,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);sp.set([r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a)],i*3)}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.28,sizeAttenuation:true,transparent:true,opacity:.9}));sc.add(stars);
+// helpers
+const orbs=[];function orb(o,r,s,t,p){o.userData={r,s,t,p};orbs.push(o);world.add(o)}
+const dirv=()=>{const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);return new THREE.Vector3(Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a))};
+// troposphere: planes + lightning
+for(let i=0;i<3;i++){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.ConeGeometry(.028,.11,4),new THREE.MeshBasicMaterial({color:0xffffff}));m.rotation.x=Math.PI/2;g.add(m);orb(g,2.09+i*.012,.18+i*.05,.5+i*.7,i*2)}
+const lights=[];for(let i=0;i<4;i++){const u=dirv().multiplyScalar(1),pts=[];for(let j=0;j<8;j++){const r=2.02+j*.02;pts.push(u.clone().multiplyScalar(r).add(new THREE.Vector3((Math.random()-.5)*.05,(Math.random()-.5)*.05,(Math.random()-.5)*.05)))}
+const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xfff3a0}));l.visible=false;earth.add(l);lights.push(l)}
+// stratosphere: UV particles absorbed at ozone
+const UN=140,uv=[],up=new Float32Array(UN*3);for(let i=0;i<UN;i++)uv.push({d:dirv(),r:2.4+Math.random()*1.6,s:.012+Math.random()*.01});
+const ug=new THREE.BufferGeometry();ug.setAttribute('position',new THREE.BufferAttribute(up,3));
+world.add(new THREE.Points(ug,new THREE.PointsMaterial({color:0xd8b4ff,size:.045,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));
+// mesosphere: meteors
+const mets=[];function newMet(m){m.userData.d=dirv();m.userData.r=3.6+Math.random()*.8;m.userData.s=.03+Math.random()*.03;m.userData.v=new THREE.Vector3()}
+for(let i=0;i<7;i++){const m=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,.35)]),new THREE.LineBasicMaterial({color:0xffb066,transparent:true,opacity:.9,blending:THREE.AdditiveBlending}));newMet(m);m.userData.r=2.5+Math.random()*1.5;world.add(m);mets.push(m)}
+// thermosphere: aurora + ISS
+const am=new THREE.ShaderMaterial({uniforms:{t:{value:0}},side:THREE.DoubleSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:'uniform float t;varying vec2 u;void main(){float a=smoothstep(0.,.25,u.y)*(1.-u.y)*(.55+.45*sin(u.x*60.+t*1.6)*sin(u.x*23.-t));vec3 c=mix(vec3(.2,1.,.55),vec3(.9,.3,.9),u.y);gl_FragColor=vec4(c,a*1.3);}'});
+[1,-1].forEach(s=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.55,.72,.42,64,1,true),am);m.position.y=s*1.93;m.scale.y=s;world.add(m)});
+const iss=new THREE.Group(),gm=new THREE.MeshBasicMaterial({color:0xdddddd}),pm=new THREE.MeshBasicMaterial({color:0x4a8bff});
+iss.add(new THREE.Mesh(new THREE.BoxGeometry(.05,.02,.02),gm));[-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.045,.003,.06),pm);p.position.x=s*.055;iss.add(p)});iss.scale.setScalar(1.6);orb(iss,2.66,.35,.9,0);
+// exosphere: satellites + fading particles
+for(let i=0;i<9;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(.03,.03,.03),new THREE.MeshBasicMaterial({color:i%2?0xcfe3ff:0xffd98a}));orb(s,2.95+Math.random()*.3,.12+Math.random()*.2,Math.random()*3,Math.random()*6)}
+const EN=700,ep=new Float32Array(EN*3);for(let i=0;i<EN;i++){ep.set(dirv().multiplyScalar(3.1+Math.pow(Math.random(),1.6)*1.5),i*3)}
+const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(ep,3));
+world.add(new THREE.Points(eg,new THREE.PointsMaterial({color:0x8fb4ff,size:.02,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false})));
+// scroll state
+let mode='hero',jp=0;const cur={z:9.5,y:0,s:1,lx:5,ly:2,lz:5},tg={...cur};
+const ids=['hero','model','journey','facts','compare','end'];
+function scr(){const mid=innerHeight/2;for(const id of ids){const r=document.getElementById(id).getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){mode=id;if(id==='journey')jp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}}
+const a=innerWidth/innerHeight,f=Math.min(1,a*1.15);
+if(mode==='hero'||mode==='model'){tg.z=(mode==='hero'?10:9)/f;tg.y=mode==='hero'?-.5:0;tg.s=1;tg.lx=5;tg.ly=2;tg.lz=5}
+else if(mode==='journey'){tg.z=(5.4+jp*6.4)/f;tg.y=-1.5*(1-jp);tg.s=1}
+else if(mode==='end'){tg.z=8/f;tg.y=-5.4;tg.s=1.7;tg.lx=-4;tg.ly=3;tg.lz=-1}
+else{tg.z=13/f;tg.y=0;tg.s=1}}
+addEventListener('scroll',scr,{passive:true});
+function rs(){rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();scr()}addEventListener('resize',rs);rs();
+// interaction
+let drag=false,moved=0,lx=0,vy=0,hov=-1;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const free=e=>!e.target.closest('button,a,#panel,nav,.chips,.card,.tw');
+function pick(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+const o=ray.ray.origin.clone().sub(world.position),d=ray.ray.direction,dist=new THREE.Vector3().crossVectors(o,d).length()/world.scale.x;
+if(dist<2.0)return -1;for(let i=0;i<5;i++)if(dist<=L[i].r+.02)return i;return -1}
+addEventListener('pointerdown',e=>{if(!free(e))return;drag=true;moved=0;lx=e.clientX});
+addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);vy=dx*.006;world.rotation.y+=vy}
+if(mode==='hero'||mode==='model'){hov=free(e)?pick(e):-1;R.style.cursor=hov>=0?'pointer':'default'}else hov=-1});
+addEventListener('pointerup',e=>{if(drag&&moved<6&&(mode==='hero'||mode==='model')){const i=pick(e);if(i>=0){openP(i);if(mode==='hero')$('#model').scrollIntoView({behavior:'smooth'})}}drag=false});
+// loop
+const clk=new THREE.Clock(),tmp=new THREE.Vector3();let lev=0;
+function loop(){requestAnimationFrame(loop);const t=clk.getElapsedTime();
+earth.rotation.y=t*.03;clouds.rotation.y=t*.037;if(!drag){world.rotation.y+=.0009+vy;vy*=.95}stars.rotation.y=t*.003;
+for(const k in cur)cur[k]+=(tg[k]-cur[k])*.06;
+cam.position.set(0,.4,cur.z);cam.lookAt(0,0,0);world.position.y=cur.y;world.scale.setScalar(cur.s);sun.position.set(cur.lx,cur.ly,cur.lz);
+// journey level
+const km=jp*5;lev=Math.min(4,Math.floor(km));const fr=km-lev;
+if(mode==='journey'){const v=B[lev]+(B[lev+1]-B[lev])*fr;$('#kv').textContent=Math.round(v).toLocaleString('sq-AL').replace(/,/g,' ');$('#jn').textContent=L[lev].n;$('#jt').textContent=L[lev].d;$('.km').style.setProperty('--lc',L[lev].k);$('#gm').style.bottom=`calc(${jp*100}% - 3px)`}
+sh.forEach((m,i)=>{const act=i===sel||i===hov||(mode==='journey'&&i===lev);const tgk=act?2.4:(mode==='journey'?.45:1);m.material.uniforms.k.value+=(tgk-m.material.uniforms.k.value)*.1});
+orbs.forEach(o=>{const d=o.userData,a=d.p+t*d.s;o.position.set(d.r*Math.cos(a),-d.r*Math.sin(a)*Math.sin(d.t),d.r*Math.sin(a)*Math.cos(d.t));if(o.children.length===1&&o.children[0].geometry.type==='ConeGeometry')o.rotation.y=-a});
+lights.forEach(l=>{if(l.userData.f>0){l.userData.f--;l.visible=l.userData.f%4<3}else{l.visible=false;if(Math.random()<.004)l.userData.f=14}});
+const pa=ug.attributes.position;uv.forEach((p,i)=>{p.r-=p.s;if(p.r<2.36)p.r=3.6+Math.random();tmp.copy(p.d).multiplyScalar(p.r);pa.setXYZ(i,tmp.x,tmp.y,tmp.z)});pa.needsUpdate=true;
+mets.forEach(m=>{const d=m.userData;d.r-=d.s;if(d.r<2.5)newMet(m);m.position.copy(d.d).multiplyScalar(d.r);m.lookAt(0,0,0);m.rotateY(.5);m.material.opacity=Math.min(1,(d.r-2.5)*2)});
+am.uniforms.t.value=t;
+rd.render(sc,cam)}
+loop();
+setTimeout(()=>{const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),1000)},900);
+}
+</script>
+</body>
+</html>
